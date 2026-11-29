@@ -9,7 +9,7 @@ if(!['01','02','03'].includes(module))return;
 const say=(id,value)=>{const el=$(id);if(el)el.textContent=String(value)};
 const fmt=(n,d=1)=>new Intl.NumberFormat('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
 const background='<rect width="660" height="390" fill="#102832"/>';
-const txt=(x,y,str,size=12,color='#c8e4db',anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'" font-family="Liberation Sans,Arial">'+str+'</text>';
+const txt=(x,y,str,size=12,color='#c8e4db',anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'" font-family="Liberation Sans Web,Liberation Sans,Arial">'+str+'</text>';
 function quiz(groupId,feedbackId,explanation){
  const group=$(groupId);if(!group)return;
  const buttons=[...group.querySelectorAll('button')],correct=Number(group.dataset.answer);

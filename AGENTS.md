@@ -48,9 +48,11 @@ Keine lineare 'Affen-zu-Mensch'-Treppe, keine biologischen Werturteile. Unsicher
 
 ## Design direction
 
-Modern Objectivity, as documented in the provisional Apperception Machinery BrandBook:
-- Quiet graphical UI stage; graphite, warm near-white, signal turquoise `#009E98`.
-- Liberation Sans, Liberation Serif, Liberation Mono with fallbacks.
+Modern Objectivity, using the current practical style kit and the Learning Labs portal as the overview reference:
+- Graphite hero/header/footer, semantic near-white and dark surfaces, Signal turquoise through `--mo-accent` and its state tokens.
+- Locally bundled Liberation Sans, Liberation Serif and Liberation Mono with fallbacks.
+- Square UI corners, consistent 2.75rem minimum control height, thin structural rules and a 4px spacing rhythm.
+- Overview pattern: introduction, six topic cards, optional learning route, evidence/context and related labs. Preserve this lab's branching motif rather than copying the portal's cosmos or Humboldt.
 - Accessibility: responsive layout, keyboard operability, discernible focus, explanatory labels, reduced-motion support.
 - Scientific illustration colors may differ from brand accents, but must communicate meaning and include legends.
 - Avoid implying that an unfinished design guide is formally approved.
@@ -75,7 +77,7 @@ Modern Objectivity, as documented in the provisional Apperception Machinery Bran
 
 ## Modern Objectivity implementation
 
-Use the **locally vendored** `modern-objectivity.css` (the v0.1 draft [practical style kit](https://philippklinz.github.io/modern-objectivity-style/), source SHA `c6af71a8688b9001313d19a642e8f308fa463280`). Preserve the vendor stylesheet as an exact copy; make stage-specific changes in the local page styles and prefer `--mo-*` semantic tokens. This is a reference style, **not a universal visual mandate**. Keep the standalone site functioning with no CDN dependencies. If upgrading the kit, compare behavior and update attribution/version notes.
+Use the **locally vendored** `modern-objectivity.css` and `fonts/liberation/` from the v0.1 [practical style kit](https://philipp-klinz.net/modern-objectivity-style/), source SHA `18a78bc5509bf8407600e87c19b5825fbc6cbf63`, `starter/` directory. Preserve the vendor stylesheet and font files as exact copies; make stage-specific changes in `human.css` and prefer `--mo-*` semantic tokens. Overview reference: Learning Labs source SHA `561fa6acb0b1d154a1f6acd54b314dbb7a405107`. This is a reference style, **not a universal visual mandate**. Keep the standalone site functioning with no CDN dependencies. If upgrading the kit, compare behavior and update attribution/version notes.
 
 ## Model accuracy contracts for LAB 05
 
@@ -91,7 +93,8 @@ Use the **locally vendored** `modern-objectivity.css` (the v0.1 draft [practical
 
 ## UI and QA requirements
 
-- New pages and edits must pass `tests/layout-check.mjs` (7 pages × 12 widths) and `tests/interactions-check.mjs` (all six interactive modules). CI: `.github/workflows/lab-05-checks.yml`.
+- New pages and edits must pass `tests/layout-check.mjs` (7 pages × 12 widths), `tests/interactions-check.mjs` (all six interactive modules), and `tests/presentation-check.mjs` (themes, fonts, navigation and progressive enhancement). CI: `.github/workflows/lab-05-checks.yml`.
 - Preserve page gutters in `.ho-wrap`; never reset them with `padding:… 0` on combined wrapper and section classes. Fix overflow at its cause, not via global clipping.
 - No content or account API calls. No analytics, cookies, localStorage, unreviewed external runtime scripts, or cross-repository dependencies.
+- Theme selection follows the device until explicitly changed. `human-theme.js` propagates an explicit choice through relative local links with a `theme` query parameter, without persistence APIs. Fixed dark stages must use their own local theme tokens or explicit scientific illustration palette.
 - Do not claim visual Chromium/CI success until confirmed. Do not confuse technical correctness with independent anthropological verification.

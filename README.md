@@ -45,16 +45,22 @@ Jedes Unterlabor enthält spezifische Quellenangaben und erklärt, welche Zahlen
 ## Design, Technik und Tests
 
 - Statische HTML-, CSS-, JavaScript- und SVG-Dateien ohne Backend, Tracking, Login oder Laufzeit-CDNs. Die Weltkarte wird lokal aus gemeinfreien Natural-Earth-Geodaten geladen.
-- [Modern Objectivity](https://philippklinz.github.io/modern-objectivity-style/): `modern-objectivity.css` ist eine unveränderte lokale Kopie des Style Kits; `human.css` erweitert es responsiv.
+- [Modern Objectivity](https://philipp-klinz.net/modern-objectivity-style/): `modern-objectivity.css` und `fonts/liberation/` sind unveränderte lokale Kopien aus [Style-Kit-Revision 18a78bc](https://github.com/philippklinz/modern-objectivity-style/tree/18a78bc5509bf8407600e87c19b5825fbc6cbf63/starter). `human.css` enthält die laborspezifische Gestaltung.
+- Die Übersicht übernimmt Aufbau und Gestaltungsprinzipien der [Learning-Labs-Infoseite, Revision 561fa6a](https://github.com/philippklinz/learning-labs/tree/561fa6acb0b1d154a1f6acd54b314dbb7a405107): dunkler Einstieg, eckige Themenkarten mit separatem Source-Link, ein optionaler Lernweg und einheitliche Navigation. Das Verzweigungsmotiv gehört zu diesem Labor; der kosmische Einstieg und Humboldt bleiben beim Portal.
+- Liberation Sans, Serif und Mono werden lokal als WOFF2 geladen. Bedienelemente haben mindestens 2,75 rem Höhe; aktive Zustände und Tastaturfokus sind sichtbar. Die wissenschaftlichen SVG-Grafiken behalten ihre eigene dunkle Zeichenfläche und die bestehenden Bedeutungen ihrer Farben.
+- `human-theme.js` folgt zunächst der Systemeinstellung. Eine manuelle Hell-/Dunkelwahl wird über `?theme=light` bzw. `?theme=dark` an interne Seiten weitergegeben, ohne Cookies oder Browserspeicher. Ohne JavaScript bleiben Übersicht, Lernweg und Navigation vollständig verfügbar; die interaktiven Übungen benötigen JavaScript.
 - `human-labs.js` implementiert Module 01–03; `human-labs-more.js` Module 04–06.
 - `assets/world-natural-earth-110m.svg`: lokal eingebundene, aus Natural Earth 1:110m erzeugte Weltkarte. Die **Public-Domain**-Geometrie ist keine CC-BY-Datei; [Quellen- und Lizenzdokumentation](assets/README.md). Die Darstellung verwendet die heutigen Küstenlinien, nicht prähistorische Landformen.
 - `tests/layout-check.mjs` prüft sieben Seiten bei zwölf Fenstergrößen (320–1600 px) in Chromium.
 - `tests/interactions-check.mjs` prüft alle sechs Experimente, Modellgrenzen und Antworten in Chromium.
+- `tests/presentation-check.mjs` prüft lokale Schriftdateien, beide Farbschemata, Tastaturbedienung des Darstellungswechsels, die Wahl beim Seitenwechsel sowie die Übersicht ohne JavaScript.
 - Workflow [Human Origins laboratory checks](https://github.com/philippklinz/lab-human-origins/actions/workflows/lab-05-checks.yml).
 - Tests prüfen Darstellung und Funktion, **nicht** die fachliche Vollständigkeit der Forschungsquellen. Eine zusätzliche wissenschaftliche Fachreview bleibt sinnvoll.
 
 ## Lizenz
 
 Eigene Projektdateien: [GNU GPL v2.0 only](LICENSE). Die Kartengeometrie aus [Natural Earth](assets/README.md) bleibt **Public Domain**; Wissenschaftspublikationen werden nur verlinkt.
+
+Die Liberation-Schriftdateien behalten ihre eigenen Lizenzen: [SIL Open Font License 1.1](fonts/liberation/LICENSE) für Sans, Serif und Mono; [GPL v2 mit Font Exception](fonts/liberation/LICENSE-Sans-Narrow.txt) für Sans Narrow. Herkunft und unveränderte Lizenztexte liegen in `fonts/liberation/`, einschließlich [PROVENANCE.json](fonts/liberation/PROVENANCE.json).
 
 [AGENTS.md](AGENTS.md) legt verbindliche wissenschaftliche und technische Entwicklungsregeln fest.

@@ -6,7 +6,7 @@
 const $=id=>document.getElementById(id),m=document.body.dataset.module;
 if(!['04','05','06'].includes(m))return;
 const set=(id,value)=>{const e=$(id);if(e)e.textContent=String(value)};
-const svgtext=(x,y,value,size=13,col='#c9e5dd')=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="middle" font-family="Liberation Sans,Arial" font-size="'+size+'">'+value+'</text>';
+const svgtext=(x,y,value,size=13,col='#c9e5dd')=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="middle" font-family="Liberation Sans Web,Liberation Sans,Arial" font-size="'+size+'">'+value+'</text>';
 const surface='<rect width="640" height="340" fill="#102832"/>';
 function quiz(id,out,explain){
  const root=$(id),correct=Number(root.dataset.answer),buttons=[...root.querySelectorAll('button')];
@@ -80,7 +80,7 @@ function migrations(){
      [482,310,'AFRIKA'],[705,218,'ASIEN'],[836,372,'AUSTRALIEN']
    ];
    graphic+=regions.map(([x,y,name])=>'<text x="'+x+'" y="'+y+'" text-anchor="middle"'+
-     ' font-family="Liberation Mono,monospace" font-size="11" letter-spacing="1.3" fill="#b3d3cd" opacity=".76">'+name+'</text>').join('');
+     ' font-family="Liberation Mono Web,Liberation Mono,monospace" font-size="11" letter-spacing="1.3" fill="#b3d3cd" opacity=".76">'+name+'</text>').join('');
    // Optional comparison lines use georeferenced endpoint positions;
    // these are schematic spatial relationships, NEVER observed individual routes.
    const links=[['lomekwi','dmanisi'],['lomekwi','china'],['omo','misliya'],['misliya','denisova']];
@@ -102,9 +102,9 @@ function migrations(){
        '<rect x="18" y="18" width="408" height="169" rx="8"'+
        ' fill="#0c232b" fill-opacity=".97" stroke="#769f98" stroke-width="1.3"/>'+
        '<text x="36" y="44" fill="#c4e8df" font-size="13" font-weight="700"'+
-       ' font-family="Liberation Mono,monospace">GENETISCHER AUSTAUSCH</text>'+
+       ' font-family="Liberation Mono Web,Liberation Mono,monospace">GENETISCHER AUSTAUSCH</text>'+
        '<text x="36" y="63" fill="#9ebdb5" font-size="11"'+
-       ' font-family="Liberation Mono,monospace">SCHEMATISCHE LINIEN · KEINE FUNDORTE</text>'+
+       ' font-family="Liberation Mono Web,Liberation Mono,monospace">SCHEMATISCHE LINIEN · KEINE FUNDORTE</text>'+
        '<g fill="none" stroke="#e7b485" stroke-width="3.2" stroke-linecap="round">'+
        '<path data-map-relation="sapiens-neanderthal" data-from="sapiens" data-to="neanderthal"'+
        ' d="M100 124Q216 80 337 102"/>'+
@@ -116,7 +116,7 @@ function migrations(){
        '<circle data-map-genetic-node="neanderthal" cx="337" cy="102" r="10"/>'+
        '<circle data-map-genetic-node="denisova" cx="337" cy="146" r="10"/>'+
        '</g>'+
-       '<g fill="#ecf1e9" font-family="Liberation Sans,Arial" font-size="13" text-anchor="middle">'+
+       '<g fill="#ecf1e9" font-family="Liberation Sans Web,Liberation Sans,Arial" font-size="13" text-anchor="middle">'+
        '<text x="100" y="106">H. sapiens</text>'+
        '<text x="337" y="86">Neandertaler</text>'+
        '<text x="337" y="171">Denisova-Linie</text>'+
@@ -152,8 +152,8 @@ function migrations(){
      '<rect x="'+asNumber(lx)+'" y="'+asNumber(ly)+'" width="'+labelWidth+
      '" height="28" rx="4" fill="#e7f1ed" stroke="#d2dcd4"/>'+
      '<text x="'+asNumber(lx+10)+'" y="'+asNumber(ly+19)+'"'+
-     ' font-family="Liberation Sans,Arial" font-weight="700" font-size="13" fill="#14333a">'+s.name+'</text></g>';
-   graphic+='<text x="18" y="461" fill="#b9d7cc" font-family="Liberation Mono,monospace" font-size="11">'+
+     ' font-family="Liberation Sans Web,Liberation Sans,Arial" font-weight="700" font-size="13" fill="#14333a">'+s.name+'</text></g>';
+   graphic+='<text x="18" y="461" fill="#b9d7cc" font-family="Liberation Mono Web,Liberation Mono,monospace" font-size="11">'+
      'HEUTIGE KÜSTENLINIEN / NATURAL EARTH · PUBLIC DOMAIN</text>';
    $('migration-art').innerHTML=graphic;
    $('migration-art').setAttribute('aria-label','Weltkarte mit echten Küstenlinien und sieben näherungsweise verorteten Fundstellen; hervorgehoben '+s.name);
