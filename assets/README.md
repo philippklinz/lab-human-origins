@@ -1,4 +1,10 @@
-# Vendored SVG world map
+# Project SVG assets
+
+## Overview identity
+
+`human-origins-mark.svg` is an original, editable outline icon: a human profile containing a branching lineage motif. It follows the Learning Labs icon construction (44px height, 2px lines, pale foreground and Signal accent). It is a navigation/identity mark, not a reconstruction of a fossil or a scientific diagram. `human-origins-favicon.svg` places the same mark on a dark square for browser tabs. Both are covered by the project's GPL v2.0 license.
+
+## Vendored world map
 
 **File:** `world-natural-earth-110m.svg`. **Source:** Natural Earth, 1:110m Land, original GeoJSON `ne_110m_land.geojson` from [nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson), retrieved November 22, 2026.
 

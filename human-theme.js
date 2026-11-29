@@ -15,7 +15,7 @@
     // Keep the reader's choice across ordinary local pages, including file:// use.
     document.querySelectorAll('a[href]').forEach(link => {
       const href = link.getAttribute('href');
-      if (!/^(?:\.\/)?(?:index|\d{2}_[a-z_]+)\.html(?:[?#]|$)/.test(href)) return;
+      if (!/^(?:\.\/)?(?:index|en|\d{2}_[a-z_]+)\.html(?:[?#]|$)/.test(href)) return;
       const url = new URL(href, location.href);
       if (choice) url.searchParams.set('theme', choice);
       else url.searchParams.delete('theme');

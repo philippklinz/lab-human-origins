@@ -28,6 +28,10 @@ Homininen, Fossilien, Körpermerkmale, Werkzeugkulturen, Migrationen und genetis
 
 The landing page contains six active cards, the modules 01–03 use `human-labs.js` and modules 04–06 use `human-labs-more.js`. All pages load `human.css` and the unchanged vendored `modern-objectivity.css`.
 
+The overview is available as `index.html` (German) and `en.html` (English). It follows the Learning Labs header pattern: brand icon/name, native language disclosure and appearance toggle; no extra module-navigation row. Module pages currently remain German. Keep the language of linked activities explicit in the English overview.
+
+Edit overview markup in `templates/overview.html` and copy in `locales/*.json`; refresh the committed standalone editions with `node tools/render-overview.mjs`. This is an editorial utility, never a required site build or runtime. Keep the overview-only styles and menu behaviour in `overview.css` and `overview.js`; do not extend these changes into the module pages without a separate request.
+
 ## Scientific responsibility
 
 Keine lineare 'Affen-zu-Mensch'-Treppe, keine biologischen Werturteile. Unsichere Datierungen und wissenschaftlich umstrittene Zuordnungen kennzeichnen.
@@ -93,7 +97,7 @@ Use the **locally vendored** `modern-objectivity.css` and `fonts/liberation/` fr
 
 ## UI and QA requirements
 
-- New pages and edits must pass `tests/layout-check.mjs` (7 pages × 12 widths), `tests/interactions-check.mjs` (all six interactive modules), and `tests/presentation-check.mjs` (themes, fonts, navigation and progressive enhancement). CI: `.github/workflows/lab-05-checks.yml`.
+- New pages and edits must pass `node tools/render-overview.mjs --check`, `tests/layout-check.mjs` (8 pages × 12 widths), `tests/interactions-check.mjs` (all six interactive modules), and `tests/presentation-check.mjs` (themes, fonts, languages, navigation and progressive enhancement). CI: `.github/workflows/lab-05-checks.yml`.
 - Preserve page gutters in `.ho-wrap`; never reset them with `padding:… 0` on combined wrapper and section classes. Fix overflow at its cause, not via global clipping.
 - No content or account API calls. No analytics, cookies, localStorage, unreviewed external runtime scripts, or cross-repository dependencies.
 - Theme selection follows the device until explicitly changed. `human-theme.js` propagates an explicit choice through relative local links with a `theme` query parameter, without persistence APIs. Fixed dark stages must use their own local theme tokens or explicit scientific illustration palette.

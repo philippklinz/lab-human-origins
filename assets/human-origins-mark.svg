@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ho-brand-mark" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="bevel" aria-hidden="true" focusable="false">
+  <path d="M11 41V33C6 29 4 23 5 17C6 8 12 3 21 3C30 3 35 9 35 18L40 25L35 27V33C35 36 32 38 28 38H24V41"/>
+  <g stroke="var(--mo-accent, #49d9c6)" stroke-width="2">
+    <path d="M17 29V21L12 15M17 21L24 14"/>
+    <circle cx="12" cy="13" r="2"/>
+    <circle cx="25" cy="12" r="2"/>
+    <circle cx="17" cy="31" r="2"/>
+  </g>
+</svg>

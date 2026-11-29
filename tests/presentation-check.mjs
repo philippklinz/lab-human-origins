@@ -6,7 +6,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {resolve, join} from 'node:path';
 
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
-const files=readdirSync(root).filter(f=>f==='index.html'||/^\d{2}_[a-z_]+\.html$/.test(f));
+const files=readdirSync(root).filter(f=>['index.html','en.html'].includes(f)||/^\d{2}_[a-z_]+\.html$/.test(f));
 const url=file=>pathToFileURL(join(root,file)).href;
 const browser=await chromium.launch({headless:true});
 let checked=0;
@@ -22,11 +22,14 @@ try {
       await page.goto(url(file));
       await page.evaluate(()=>document.fonts.ready);
       assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
-      assert.equal(await page.locator('.ho-nav [aria-current="page"]').count(),1);
-      assert.ok((await page.locator('.ho-nav [aria-current="page"]').getAttribute('href')).startsWith(file));
+      const overview=['index.html','en.html'].includes(file);
+      const current=overview?'.ho-language-options [aria-current="page"]':'.ho-nav [aria-current="page"]';
+      assert.equal(await page.locator(current).count(),1);
+      assert.ok((await page.locator(current).getAttribute('href')).startsWith(file));
+      if (overview) assert.equal(await page.locator('.ho-header .ho-nav').count(),0,'Overview uses the portal header without a second navigation row');
       const styles=await page.evaluate(()=>({
         fonts:[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family),
-        controls:[...document.querySelectorAll('.ho-action,.ho-button,.ho-card-foot a,.ho-nav a,select,input[type="range"]')].filter(e=>e.getClientRects().length).map(e=>({
+        controls:[...document.querySelectorAll('.ho-action,.ho-button,.mo-btn,.ho-card-foot a,.ho-nav a,select,input[type="range"]')].filter(e=>e.getClientRects().length).map(e=>({
           text:e.textContent.trim(),height:e.getBoundingClientRect().height,radius:getComputedStyle(e).borderTopLeftRadius
         }))
       }));
@@ -37,7 +40,7 @@ try {
         assert.ok(c.height>=43.9,`${file}: touch height ${c.height} (${c.text})`);
         assert.equal(c.radius,'0px',`${file}: square UI control (${c.text})`);
       }
-      if (file==='index.html') {
+      if (overview) {
         const contrasts=await page.locator('.ho-hero-copy p').evaluateAll(elements=>{
           const rgb=value=>value.match(/[\d.]+/g).map(Number);
           const luminance=values=>values.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
@@ -78,6 +81,38 @@ try {
   await page.locator('.ho-brand').click();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'light','Light choice survives navigation');
   assert.equal(await page.locator('.ho-route a').count(),6);
+
+  // Language selection retains the current section and explicit appearance.
+  await page.goto(url('index.html')+'?theme=dark#lernweg');
+  const menu=page.locator('.ho-language-menu');
+  await menu.locator('summary').click();
+  await menu.locator('[hreflang="en"]').click();
+  assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  assert.ok((await page.locator('h1').textContent()).includes('Our story'));
+  assert.equal(new URL(page.url()).hash,'#lernweg');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  assert.equal(await page.locator('.ho-card-foot a[hreflang="de"]').count(),6,'English overview identifies German activities');
+  assert.ok((await page.locator('.ho-language-notice').textContent()).includes('German'));
+  await page.getByRole('button',{name:'Dark appearance'}).click();
+  for (const width of [320,360,390,768,1440]) {
+    await page.setViewportSize({width,height:900});
+    await menu.locator('summary').click();
+    const box=await menu.locator('nav').boundingBox();
+    assert.ok(box.x>=0&&box.x+box.width<=width,`Language menu stays inside ${width}px viewport`);
+    await page.keyboard.press('Escape');
+    assert.equal(await menu.getAttribute('open'),null,'Escape closes language menu');
+    assert.equal(await page.locator(':focus').evaluate(e=>e.tagName),'SUMMARY','Escape restores focus');
+  }
+  await menu.locator('summary').click();
+  await page.locator('h1').click();
+  assert.equal(await menu.getAttribute('open'),null,'Outside click closes language menu');
+  await menu.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('html').getAttribute('lang'),'de','Language changes with keyboard');
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+  assert.equal(new URL(page.url()).hash,'#lernweg');
   await page.close();
 
   const fallback=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:900}});
@@ -86,10 +121,14 @@ try {
   assert.equal(await staticPage.locator('.ho-card-foot a:not(.ho-card-source)').count(),6,'All static cards available');
   assert.equal(await staticPage.locator('.ho-route a').count(),6,'All static route stops available');
   assert.equal(await staticPage.locator('.ho-theme-toggle').isVisible(),false,'No dead control without JavaScript');
+  await staticPage.locator('.ho-language-menu summary').click();
+  await staticPage.locator('.ho-language-options [hreflang="en"]').click();
+  assert.equal(await staticPage.locator('html').getAttribute('lang'),'en','Language selection works without JavaScript');
+  assert.ok((await staticPage.locator('h1').textContent()).includes('Our story'));
   await staticPage.locator('.ho-card-foot a').first().click();
   assert.ok(staticPage.url().endsWith('01_zeitleiste.html'),'Static module links work');
   await fallback.close();
-  console.log(`PASS: ${checked} page/theme checks; local fonts and controls; keyboard, theme navigation and no-JS overview.`);
+  console.log(`PASS: ${checked} page/theme checks; local fonts and controls; keyboard, language/section/theme navigation and no-JS overviews.`);
 } finally {
   await browser.close();
 }

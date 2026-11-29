@@ -12,6 +12,8 @@ try {
     ['overview-desktop','index.html',1440,'light'],
     ['overview-mobile','index.html',390,'light'],
     ['overview-dark','index.html',1440,'dark'],
+    ['overview-english-desktop','en.html',1440,'light'],
+    ['overview-english-mobile','en.html',320,'light'],
     ['walking-desktop','03_aufrechter_gang.html',1440,'light'],
     ['walking-mobile','03_aufrechter_gang.html',390,'dark']
   ]) {
@@ -20,6 +22,10 @@ try {
     await page.evaluate(()=>document.fonts.ready);
     if (file.startsWith('03')) await page.locator('[data-walk="lucy"]').click();
     await page.screenshot({path:join(output,name+'.png'),fullPage:true});
+    if (file==='index.html'||file==='en.html') {
+      await page.locator('.ho-language-menu summary').click();
+      await page.screenshot({path:join(output,name+'-header.png'),fullPage:false});
+    }
     await page.close();
   }
 } finally { await browser.close(); }
