@@ -53,7 +53,7 @@ Jedes Unterlabor enthält spezifische Quellenangaben und erklärt, welche Zahlen
 - `assets/world-natural-earth-110m.svg`: lokal eingebundene, aus Natural Earth 1:110m erzeugte Weltkarte. Die **Public-Domain**-Geometrie ist keine CC-BY-Datei; [Quellen- und Lizenzdokumentation](assets/README.md). Die Darstellung verwendet die heutigen Küstenlinien, nicht prähistorische Landformen.
 - `tests/layout-check.mjs` prüft sieben Seiten bei zwölf Fenstergrößen (320–1600 px) in Chromium.
 - `tests/interactions-check.mjs` prüft alle sechs Experimente, Modellgrenzen und Antworten in Chromium.
-- `tests/presentation-check.mjs` prüft lokale Schriftdateien, beide Farbschemata, Tastaturbedienung des Darstellungswechsels, die Wahl beim Seitenwechsel sowie die Übersicht ohne JavaScript.
+- `tests/presentation-check.mjs` prüft lokale Schriftdateien, beide Farbschemata, Textkontrast im dunklen Einstieg, Tastaturbedienung des Darstellungswechsels, die Wahl beim Seitenwechsel sowie die Übersicht ohne JavaScript.
 - Workflow [Human Origins laboratory checks](https://github.com/philippklinz/lab-human-origins/actions/workflows/lab-05-checks.yml).
 - Tests prüfen Darstellung und Funktion, **nicht** die fachliche Vollständigkeit der Forschungsquellen. Eine zusätzliche wissenschaftliche Fachreview bleibt sinnvoll.
 

@@ -37,6 +37,23 @@ try {
         assert.ok(c.height>=43.9,`${file}: touch height ${c.height} (${c.text})`);
         assert.equal(c.radius,'0px',`${file}: square UI control (${c.text})`);
       }
+      if (file==='index.html') {
+        const contrasts=await page.locator('.ho-hero-copy p').evaluateAll(elements=>{
+          const rgb=value=>value.match(/[\d.]+/g).map(Number);
+          const luminance=values=>values.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+          return elements.map(element=>{
+            let ancestor=element,background;
+            while (ancestor) {
+              background=rgb(getComputedStyle(ancestor).backgroundColor);
+              if (background[3]!==0) break;
+              ancestor=ancestor.parentElement;
+            }
+            const text=luminance(rgb(getComputedStyle(element).color)),surface=luminance(background);
+            return {text:element.textContent,ratio:(Math.max(text,surface)+.05)/(Math.min(text,surface)+.05)};
+          });
+        });
+        for (const c of contrasts) assert.ok(c.ratio>=4.5,`${theme} hero contrast ${c.ratio.toFixed(2)}: ${c.text}`);
+      }
       assert.deepEqual(errors,[],file);
       await page.close();checked++;
     }
