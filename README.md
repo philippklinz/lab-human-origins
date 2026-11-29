@@ -44,6 +44,12 @@ Jedes Unterlabor enthält spezifische Quellenangaben und erklärt, welche Zahlen
 
 ## Design, Technik und Tests
 
+Die Übersicht ist auf [Deutsch](index.html) und [Englisch](en.html) verfügbar. Beide Ausgaben nutzen denselben Header wie die Learning-Labs-Infoseite: eigenes Profil-/Verzweigungszeichen und Name links, Sprachmenü und Darstellungsschalter rechts. Der Rückweg zu Learning Labs befindet sich im Footer. Die sechs Unterlabore bleiben in dieser Ausbaustufe deutsch; die englische Übersicht kennzeichnet ihre Links entsprechend.
+
+`templates/overview.html` und `locales/de.json` / `locales/en.json` bilden die gemeinsame Quelle beider Übersichten. Nach redaktionellen Änderungen erzeugt `node tools/render-overview.mjs` die eingecheckten Dateien `index.html` und `en.html`; `--check` prüft auf Abweichungen und fehlende Übersetzungsschlüssel. Node wird nur als optionales Bearbeitungswerkzeug benötigt: Beide HTML-Dateien lassen sich direkt öffnen oder unverändert auf GitHub Pages veröffentlichen. Weitere Sprachen erhalten einen vollständigen Textkatalog nach demselben Schema.
+
+`overview.css` und `overview.js` gelten nur für die Übersicht. Das Sprachmenü funktioniert auch ohne JavaScript; mit JavaScript schließt es wie im Portal per Escape oder Klick außerhalb. Beim Sprachwechsel bleiben der gewählte Abschnitt und die Hell-/Dunkelwahl erhalten. Das neue Zeichen liegt als bearbeitbares SVG unter `assets/human-origins-mark.svg`, die Tab-Version unter `assets/human-origins-favicon.svg`.
+
 - Statische HTML-, CSS-, JavaScript- und SVG-Dateien ohne Backend, Tracking, Login oder Laufzeit-CDNs. Die Weltkarte wird lokal aus gemeinfreien Natural-Earth-Geodaten geladen.
 - [Modern Objectivity](https://philipp-klinz.net/modern-objectivity-style/): `modern-objectivity.css` und `fonts/liberation/` sind unveränderte lokale Kopien aus [Style-Kit-Revision 18a78bc](https://github.com/philippklinz/modern-objectivity-style/tree/18a78bc5509bf8407600e87c19b5825fbc6cbf63/starter). `human.css` enthält die laborspezifische Gestaltung.
 - Die Übersicht übernimmt Aufbau und Gestaltungsprinzipien der [Learning-Labs-Infoseite, Revision 561fa6a](https://github.com/philippklinz/learning-labs/tree/561fa6acb0b1d154a1f6acd54b314dbb7a405107): dunkler Einstieg, eckige Themenkarten mit separatem Source-Link, ein optionaler Lernweg und einheitliche Navigation. Das Verzweigungsmotiv gehört zu diesem Labor; der kosmische Einstieg und Humboldt bleiben beim Portal.
@@ -51,9 +57,9 @@ Jedes Unterlabor enthält spezifische Quellenangaben und erklärt, welche Zahlen
 - `human-theme.js` folgt zunächst der Systemeinstellung. Eine manuelle Hell-/Dunkelwahl wird über `?theme=light` bzw. `?theme=dark` an interne Seiten weitergegeben, ohne Cookies oder Browserspeicher. Ohne JavaScript bleiben Übersicht, Lernweg und Navigation vollständig verfügbar; die interaktiven Übungen benötigen JavaScript.
 - `human-labs.js` implementiert Module 01–03; `human-labs-more.js` Module 04–06.
 - `assets/world-natural-earth-110m.svg`: lokal eingebundene, aus Natural Earth 1:110m erzeugte Weltkarte. Die **Public-Domain**-Geometrie ist keine CC-BY-Datei; [Quellen- und Lizenzdokumentation](assets/README.md). Die Darstellung verwendet die heutigen Küstenlinien, nicht prähistorische Landformen.
-- `tests/layout-check.mjs` prüft sieben Seiten bei zwölf Fenstergrößen (320–1600 px) in Chromium.
+- `tests/layout-check.mjs` prüft acht Seiten bei zwölf Fenstergrößen (320–1600 px) in Chromium.
 - `tests/interactions-check.mjs` prüft alle sechs Experimente, Modellgrenzen und Antworten in Chromium.
-- `tests/presentation-check.mjs` prüft lokale Schriftdateien, beide Farbschemata, Textkontrast im dunklen Einstieg, Tastaturbedienung des Darstellungswechsels, die Wahl beim Seitenwechsel sowie die Übersicht ohne JavaScript.
+- `tests/presentation-check.mjs` prüft lokale Schriftdateien, beide Farbschemata, Textkontrast im dunklen Einstieg, Tastaturbedienung, Sprach-/Abschnitts-/Darstellungswechsel, das Sprachmenü bei schmalen Fenstern sowie beide Übersichten ohne JavaScript.
 - Workflow [Human Origins laboratory checks](https://github.com/philippklinz/lab-human-origins/actions/workflows/lab-05-checks.yml).
 - Tests prüfen Darstellung und Funktion, **nicht** die fachliche Vollständigkeit der Forschungsquellen. Eine zusätzliche wissenschaftliche Fachreview bleibt sinnvoll.
 

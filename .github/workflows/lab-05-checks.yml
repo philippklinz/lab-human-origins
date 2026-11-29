@@ -7,6 +7,10 @@ on:
       - '*.css'
       - '*.js'
       - 'fonts/**'
+      - 'assets/human-origins-*.svg'
+      - 'templates/**'
+      - 'locales/**'
+      - 'tools/**'
       - 'tests/**'
       - '.github/workflows/lab-05-checks.yml'
   pull_request:
@@ -15,6 +19,10 @@ on:
       - '*.css'
       - '*.js'
       - 'fonts/**'
+      - 'assets/human-origins-*.svg'
+      - 'templates/**'
+      - 'locales/**'
+      - 'tools/**'
       - 'tests/**'
       - '.github/workflows/lab-05-checks.yml'
   workflow_dispatch:
@@ -36,6 +44,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install --with-deps chromium
+      - name: Check overview translations and published HTML
+        run: node tools/render-overview.mjs --check
       - name: Validate responsive layout on every HTML page
         run: node tests/layout-check.mjs
       - name: Validate six interactive learning modules

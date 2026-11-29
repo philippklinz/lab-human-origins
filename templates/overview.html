@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- Edited through templates/overview.html and locales/. Serve this HTML directly; no runtime build. -->
+<html lang="{{language}}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3f7f7"><meta name="description" content="{{page.description}}"><title>{{page.title}}</title>{{alternateLinks}}
+<link rel="icon" href="assets/human-origins-favicon.svg" type="image/svg+xml">
+<script src="human-theme.js"></script>
+<link rel="stylesheet" href="modern-objectivity.css"><link rel="stylesheet" href="human.css">
+<link rel="stylesheet" href="overview.css">
+<script defer src="overview.js"></script>
+</head>
+<body class="ho-overview"><a class="ho-skip" href="#main">{{nav.skip}}</a><header class="ho-header" data-theme="dark">
+  <div class="ho-wrap ho-header-inner">
+    <a class="ho-brand" href="{{editionUrl}}" aria-label="{{nav.home}}">
+      {{brandIcon}}
+      <strong class="ho-brand-name">{{brand.name}}</strong>
+    </a>
+    <div class="ho-header-tools">
+      <details class="ho-language-menu">
+        <summary class="mo-btn"><span class="mo-sr-only">{{nav.language}} · </span>{{languageName}}<span class="ho-chevron" aria-hidden="true"></span></summary>
+        <nav class="ho-language-options" aria-label="{{nav.language}}">{{languageLinks}}</nav>
+      </details>
+      <button type="button" class="mo-btn ho-theme-toggle" aria-label="{{nav.theme}}" title="{{nav.theme}}" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="ho-hero-band" data-theme="dark" aria-labelledby="hero-title">
+  <div class="ho-wrap ho-hero">
+    <div class="ho-hero-copy">
+      <p class="ho-eye">{{hero.label}}</p>
+      <h1 id="hero-title">{{hero.heading}}<br>{{hero.bridge}} <em>{{hero.emphasis}}</em></h1>
+      <p class="ho-lead">{{hero.lead}}</p>
+      <p class="ho-hero-intro">{{hero.intro}}</p>
+      <div class="ho-actions"><a class="ho-action primary" href="#labore">{{hero.labs}} <span aria-hidden="true">↓</span></a><a class="ho-action" href="#lernweg">{{hero.route}} <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="ho-hero-graphic">
+      <div class="ho-figure-label"><span>{{hero.figure}}</span><span aria-hidden="true">+</span></div>
+      <svg viewBox="0 0 560 380" aria-hidden="true" fill="none">
+        <defs><pattern id="branch-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="currentColor" stroke-opacity=".08"/></pattern></defs>
+        <rect width="560" height="380" fill="url(#branch-grid)"/>
+        <g stroke="currentColor" stroke-opacity=".25"><path d="M24 322H536M280 24V356"/><path d="M24 316V328M136 316V328M424 316V328M536 316V328M274 42H286M274 98H286M274 154H286M274 210H286M274 266H286"/></g>
+        <g stroke="currentColor" stroke-width="3"><path d="M280 322V260L184 182L92 103M184 182L225 70M280 260L380 186L464 91M380 186L477 251"/><path d="M184 182L108 225M380 186L337 79" stroke-dasharray="5 7" opacity=".55"/></g>
+        <g fill="#10191d" stroke="currentColor" stroke-width="2"><circle cx="280" cy="322" r="8"/><circle cx="184" cy="182" r="8"/><circle cx="380" cy="186" r="8"/><circle cx="92" cy="103" r="18"/><circle cx="225" cy="70" r="14"/><circle cx="464" cy="91" r="18"/><circle cx="477" cy="251" r="14"/></g>
+        <g fill="currentColor"><circle cx="92" cy="103" r="5"/><circle cx="225" cy="70" r="4"/><circle cx="464" cy="91" r="5"/><circle cx="477" cy="251" r="4"/></g>
+        <g stroke="currentColor" opacity=".55"><path d="M100 225H116M108 217V233M329 79H345M337 71V87"/></g>
+      </svg>
+      <figcaption>{{hero.caption}}<br>{{hero.captionDetail}}</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="ho-section alt" id="labore" aria-labelledby="labs-title">
+  <div class="ho-wrap">
+    <div class="ho-section-heading"><div><p class="ho-eye">{{catalog.label}}</p><h2 id="labs-title">{{catalog.title}}<span class="ho-period">.</span></h2></div><p>{{catalog.intro}}</p></div>
+    <div class="ho-catalog-bar"><span>{{catalog.count}}</span><a href="#lernweg">{{catalog.route}} <span aria-hidden="true">↓</span></a></div>
+    {{languageNotice}}
+    <div class="ho-card-grid"><article class="ho-card">
+  <div class="ho-card-meta"><span>{{card.module}} 01</span><span class="ho-tag">{{card.status}}</span></div>
+  <div class="ho-card-art"><svg aria-hidden="true" viewBox="0 0 260 116" fill="none"><path d="M22 79H226" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="4"><path d="M50 27V80m40-25v25m42-39v39m42-21v21m41-33v33"/></g><g fill="currentColor"><circle cx="50" cy="27" r="7"/><circle cx="90" cy="55" r="7"/><circle cx="132" cy="41" r="7"/><circle cx="174" cy="59" r="7"/><circle cx="215" cy="47" r="7"/></g></svg></div>
+  <div class="ho-card-body"><p class="ho-eye">{{timeline.category}}</p><h3>{{timeline.title}}</h3><p>{{timeline.description}}</p></div>
+  <div class="ho-card-foot"><a href="01_zeitleiste.html" hreflang="de" aria-label="{{timeline.openLabel}}">{{actions.open}} <span aria-hidden="true">→</span></a><a class="ho-card-source" href="https://github.com/philippklinz/lab-human-origins/blob/main/01_zeitleiste.html" aria-label="{{timeline.sourceLabel}}">Source <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="ho-card">
+  <div class="ho-card-meta"><span>{{card.module}} 02</span><span class="ho-tag">{{card.status}}</span></div>
+  <div class="ho-card-art"><svg aria-hidden="true" viewBox="0 0 260 116" fill="none"><path d="M126 97V61m0 0-53-41m53 41 63-40M73 20h-31m31 0h21m95 1h-23m23 0h32" stroke="currentColor" stroke-width="4" fill="none"/><g fill="currentColor"><circle cx="43" cy="20" r="6"/><circle cx="94" cy="20" r="6"/><circle cx="165" cy="20" r="6"/><circle cx="221" cy="20" r="6"/></g></svg></div>
+  <div class="ho-card-body"><p class="ho-eye">{{tree.category}}</p><h3>{{tree.title}}</h3><p>{{tree.description}}</p></div>
+  <div class="ho-card-foot"><a href="02_stammbaum.html" hreflang="de" aria-label="{{tree.openLabel}}">{{actions.open}} <span aria-hidden="true">→</span></a><a class="ho-card-source" href="https://github.com/philippklinz/lab-human-origins/blob/main/02_stammbaum.html" aria-label="{{tree.sourceLabel}}">Source <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="ho-card">
+  <div class="ho-card-meta"><span>{{card.module}} 03</span><span class="ho-tag">{{card.status}}</span></div>
+  <div class="ho-card-art"><svg aria-hidden="true" viewBox="0 0 260 116" fill="none"><path d="M72 81q-25-7-16-38t25-26q15 6 12 29l12 27q-4 20-33 8Zm98-9q-23-6-13-30t24-24q16 4 11 28l12 26q-6 20-34 0Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3"/><path d="M125 92q12-12 22-18" stroke="currentColor" stroke-dasharray="3 5" stroke-width="2"/></svg></div>
+  <div class="ho-card-body"><p class="ho-eye">{{walking.category}}</p><h3>{{walking.title}}</h3><p>{{walking.description}}</p></div>
+  <div class="ho-card-foot"><a href="03_aufrechter_gang.html" hreflang="de" aria-label="{{walking.openLabel}}">{{actions.open}} <span aria-hidden="true">→</span></a><a class="ho-card-source" href="https://github.com/philippklinz/lab-human-origins/blob/main/03_aufrechter_gang.html" aria-label="{{walking.sourceLabel}}">Source <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="ho-card">
+  <div class="ho-card-meta"><span>{{card.module}} 04</span><span class="ho-tag">{{card.status}}</span></div>
+  <div class="ho-card-art"><svg aria-hidden="true" viewBox="0 0 260 116" fill="none"><path d="M112 12L160 34L175 79L118 104L73 76L82 41Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="3"/><path d="M112 12L112 104M73 76l102 3M82 41l78-7" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
+  <div class="ho-card-body"><p class="ho-eye">{{tools.category}}</p><h3>{{tools.title}}</h3><p>{{tools.description}}</p></div>
+  <div class="ho-card-foot"><a href="04_werkzeuge.html" hreflang="de" aria-label="{{tools.openLabel}}">{{actions.open}} <span aria-hidden="true">→</span></a><a class="ho-card-source" href="https://github.com/philippklinz/lab-human-origins/blob/main/04_werkzeuge.html" aria-label="{{tools.sourceLabel}}">Source <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="ho-card">
+  <div class="ho-card-meta"><span>{{card.module}} 05</span><span class="ho-tag">{{card.status}}</span></div>
+  <div class="ho-card-art"><svg aria-hidden="true" viewBox="0 0 260 116" fill="none"><path d="M18 90Q76 28 105 64T210 19" stroke="currentColor" stroke-width="4" stroke-dasharray="7 6" fill="none"/><path d="M180 75Q213 73 238 91" stroke="currentColor" stroke-width="3" fill="none"/><g fill="currentColor"><circle cx="18" cy="90" r="8"/><circle cx="105" cy="64" r="8"/><circle cx="210" cy="19" r="8"/><circle cx="238" cy="91" r="8"/></g></svg></div>
+  <div class="ho-card-body"><p class="ho-eye">{{migration.category}}</p><h3>{{migration.title}}</h3><p>{{migration.description}}</p></div>
+  <div class="ho-card-foot"><a href="05_ausbreitung.html" hreflang="de" aria-label="{{migration.openLabel}}">{{actions.open}} <span aria-hidden="true">→</span></a><a class="ho-card-source" href="https://github.com/philippklinz/lab-human-origins/blob/main/05_ausbreitung.html" aria-label="{{migration.sourceLabel}}">Source <span aria-hidden="true">↗</span></a></div>
+</article>
+<article class="ho-card">
+  <div class="ho-card-meta"><span>{{card.module}} 06</span><span class="ho-tag">{{card.status}}</span></div>
+  <div class="ho-card-art"><svg aria-hidden="true" viewBox="0 0 260 116" fill="none"><rect x="34" y="15" width="195" height="88" rx="0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M48 35h93M48 55h117M48 76h79" stroke="currentColor" stroke-width="4"/><path d="M181 55l15 17 27-35" stroke="currentColor" stroke-width="6" fill="none"/></svg></div>
+  <div class="ho-card-body"><p class="ho-eye">{{evidence.category}}</p><h3>{{evidence.title}}</h3><p>{{evidence.description}}</p></div>
+  <div class="ho-card-foot"><a href="06_evidenz.html" hreflang="de" aria-label="{{evidence.openLabel}}">{{actions.open}} <span aria-hidden="true">→</span></a><a class="ho-card-source" href="https://github.com/philippklinz/lab-human-origins/blob/main/06_evidenz.html" aria-label="{{evidence.sourceLabel}}">Source <span aria-hidden="true">↗</span></a></div>
+</article></div>
+  </div>
+</section>
+<section class="ho-section ho-journeys" id="lernweg" data-theme="dark" aria-labelledby="route-title">
+  <div class="ho-wrap">
+    <div class="ho-section-heading"><div><p class="ho-eye">{{route.label}}</p><h2 id="route-title">{{route.heading}}<br>{{route.emphasis}}<span class="ho-period">.</span></h2></div><p>{{route.intro}}</p></div>
+    <ol class="ho-route"><li><a href="01_zeitleiste.html" hreflang="de"><span class="ho-route-num">01</span><strong>{{timeline.title}}</strong><span class="ho-route-question">{{timeline.question}}</span><span class="ho-route-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="02_stammbaum.html" hreflang="de"><span class="ho-route-num">02</span><strong>{{tree.title}}</strong><span class="ho-route-question">{{tree.question}}</span><span class="ho-route-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="03_aufrechter_gang.html" hreflang="de"><span class="ho-route-num">03</span><strong>{{walking.title}}</strong><span class="ho-route-question">{{walking.question}}</span><span class="ho-route-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="04_werkzeuge.html" hreflang="de"><span class="ho-route-num">04</span><strong>{{tools.title}}</strong><span class="ho-route-question">{{tools.question}}</span><span class="ho-route-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="05_ausbreitung.html" hreflang="de"><span class="ho-route-num">05</span><strong>{{migration.title}}</strong><span class="ho-route-question">{{migration.question}}</span><span class="ho-route-arrow" aria-hidden="true">→</span></a></li>
+<li><a href="06_evidenz.html" hreflang="de"><span class="ho-route-num">06</span><strong>{{evidence.title}}</strong><span class="ho-route-question">{{evidence.question}}</span><span class="ho-route-arrow" aria-hidden="true">→</span></a></li></ol>
+  </div>
+</section>
+<section class="ho-section" aria-labelledby="evidence-title">
+  <div class="ho-wrap">
+    <div class="ho-section-heading"><div><p class="ho-eye">{{context.label}}</p><h2 id="evidence-title">{{context.title}}<span class="ho-period">.</span></h2></div><p>{{context.intro}}</p></div>
+    <div class="ho-plain-grid">
+      <div class="ho-plain"><span class="ho-eye">{{context.fossilsLabel}}</span><h3>{{context.fossilsTitle}}</h3><p>{{context.fossilsText}}</p></div>
+      <div class="ho-plain"><span class="ho-eye">{{context.archaeologyLabel}}</span><h3>{{context.archaeologyTitle}}</h3><p>{{context.archaeologyText}}</p></div>
+      <div class="ho-plain"><span class="ho-eye">{{context.geneticsLabel}}</span><h3>{{context.geneticsTitle}}</h3><p>{{context.geneticsText}}</p></div>
+    </div>
+    <div class="ho-tip"><strong>{{context.principle}}</strong> {{context.principleText}}</div>
+    <div class="ho-scientific">{{context.sources}} <a href="https://humanorigins.si.edu/education/introduction-human-evolution/">{{context.smithsonian}}</a> · <a href="https://iho.asu.edu/accessible-timeline">{{context.asu}}</a> · <a href="https://www.nature.com/articles/nature09710">{{context.reich}}</a>.</div>
+  </div>
+</section>
+<section class="ho-section alt" aria-labelledby="more-title">
+  <div class="ho-wrap">
+    <div class="ho-section-heading"><div><p class="ho-eye">{{more.label}}</p><h2 id="more-title">{{more.title}}<span class="ho-period">.</span></h2></div><p>{{more.intro}}</p></div>
+    <div class="ho-related">
+      <a href="https://philippklinz.github.io/lab-evolution/" hreflang="de"><span class="ho-eye">{{more.evolutionLabel}}</span><strong>{{more.evolutionTitle}}</strong><span>{{more.evolutionText}}</span><span class="ho-related-arrow" aria-hidden="true">↗</span></a>
+      <a href="https://philippklinz.github.io/lab-molecular-biology/" hreflang="de"><span class="ho-eye">{{more.dnaLabel}}</span><strong>{{more.dnaTitle}}</strong><span>{{more.dnaText}}</span><span class="ho-related-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+</main><footer class="ho-footer" data-theme="dark">
+  <div class="ho-wrap ho-footer-inner">
+    <p class="ho-footer-signature"><span>STATIC BY DESIGN · OPEN ACCESS · OPEN SOURCE</span><br><span>NO ACCOUNTS · NO TRACKING</span></p>
+    <nav class="ho-footer-links" aria-label="{{footer.label}}">
+      <a href="{{portalUrl}}">{{footer.portal}} <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/philippklinz/lab-human-origins">Source <span aria-hidden="true">↗</span></a>
+      <a href="https://philipp-klinz.net/modern-objectivity-style/">Modern Objectivity <span aria-hidden="true">↗</span></a>
+      <a href="LICENSE">GPL v2.0</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
