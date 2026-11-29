@@ -6,6 +6,7 @@ on:
       - '*.html'
       - '*.css'
       - '*.js'
+      - 'fonts/**'
       - 'tests/**'
       - '.github/workflows/lab-05-checks.yml'
   pull_request:
@@ -13,6 +14,7 @@ on:
       - '*.html'
       - '*.css'
       - '*.js'
+      - 'fonts/**'
       - 'tests/**'
       - '.github/workflows/lab-05-checks.yml'
   workflow_dispatch:
@@ -38,3 +40,15 @@ jobs:
         run: node tests/layout-check.mjs
       - name: Validate six interactive learning modules
         run: node tests/interactions-check.mjs
+      - name: Validate themes, fonts and overview navigation
+        run: node tests/presentation-check.mjs
+      - name: Render review images
+        if: always()
+        run: node tests/render-previews.mjs
+      - name: Save review images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: human-origins-review
+          path: test-output/*.png
+          retention-days: 14
